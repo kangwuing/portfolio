@@ -15,7 +15,7 @@ on:
       - "style.css"
       - "styles.css"
       - "CV.pdf"
-      - ".github/workflows/deploy-toeic-pages.yml"
+      - ".github/workflows/deploy-pages.yml"
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
@@ -26,7 +26,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: portfolio-pages
   cancel-in-progress: true
 
 jobs:
