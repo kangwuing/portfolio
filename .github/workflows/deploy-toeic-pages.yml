@@ -1,4 +1,4 @@
-name: Deploy Portfolio and TOEIC Lab to Pages
+name: Deploy Portfolio to Pages
 
 on:
   push:
@@ -15,7 +15,6 @@ on:
       - "style.css"
       - "styles.css"
       - "CV.pdf"
-      - "toeic-study/**"
       - ".github/workflows/deploy-toeic-pages.yml"
   schedule:
     - cron: "23 */6 * * *"
@@ -54,13 +53,12 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Prepare portfolio and study app
+      - name: Prepare portfolio
         run: |
           mkdir -p _site
           cp index.html app.js certifications.js publications.js style.css styles.css CV.pdf _site/
           cp -R certificates _site/certificates
           cp -R data _site/data
-          cp -R toeic-study _site/toeic-study
           touch _site/.nojekyll
 
       - name: Upload site
